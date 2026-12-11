@@ -81,7 +81,10 @@ def main() -> None:
     )
     merged = merged.merge(cab, on=["dataset", "source_row_index", "sample_id"], how="left", validate="one_to_one")
     merged["has_Cab_label"] = merged["Cab_delta_e"].notna()
-    merged["Cab_harmed_1x"] = merged["Cab_delta_e"] > cab_cut
+    harmed_col = pd.Series(pd.NA, index=merged.index, dtype="boolean")
+    has_lab = merged["has_Cab_label"]
+    harmed_col.loc[has_lab] = (merged.loc[has_lab, "Cab_delta_e"] > cab_cut).to_numpy()
+    merged["Cab_harmed_1x"] = harmed_col
 
     cols = [
         "dataset", "source_row_index", "sample_id", "common224",
@@ -94,8 +97,8 @@ def main() -> None:
 
     qgrad_all = merged[merged["dataset"] == "QGRAD"]
     qgrad_cab = qgrad_all[qgrad_all["has_Cab_label"]]
-    harmed = qgrad_cab[qgrad_cab["Cab_harmed_1x"]]
-    unharmed = qgrad_cab[~qgrad_cab["Cab_harmed_1x"]]
+    harmed = qgrad_cab[qgrad_cab["Cab_harmed_1x"].fillna(False)]
+    unharmed = qgrad_cab[~qgrad_cab["Cab_harmed_1x"].fillna(False)]
 
     summary = {
         "model": "PROSPECT-5B",
