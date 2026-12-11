@@ -6,11 +6,15 @@ __pycache__/
 .mypy_cache/
 *.egg-info/
 
-# Environments & IDE
+# Environments, secrets & IDE
 .venv/
 venv/
 .vscode/
 .idea/
+.env
+.env.*
+*.pem
+*.key
 
 # Model checkpoints & large binary artifacts (>100 MB blocked by GitHub)
 *.pt
@@ -23,10 +27,12 @@ venv/
 runs/
 seed_cache/
 
-# Large tabular outputs & logs
+# Large tabular outputs, archives & logs
 *.csv.gz
 *.parquet
 *.log
+*.zip
+archive.zip
 
 # Raw & cleaned third-party spectral datasets (download separately per README)
 datasets/

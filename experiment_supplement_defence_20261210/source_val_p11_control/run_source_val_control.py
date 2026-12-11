@@ -2,12 +2,16 @@
 
 Purpose:
 In run_01/P1-1_missed_alarms, source-frozen q95 normal-channel thresholds were applied
-only to external_test spectra, where ~87.4% (75.8% in QGRAD) of UNPERTURBED spectra
-already exceeded the q95 threshold due to domain shift. This control applies the EXACT
-same locked checkpoints, reference distributions, perturbations, and physical harm cuts
-to clean vs perturbed source_validation spectra (n=503, calibrated ~5% clean baseline),
-plus 5-fold stratified out-of-fold q95 thresholding, to isolate pure perturbation
-detectability without external domain-shift confounding.
+only to external_test spectra, where 87.39% (783/896; 75.78% in QGRAD) of UNPERTURBED
+spectra already exceeded the q95 threshold due to domain shift. This control applies
+the same locked checkpoints, reference distributions, perturbations, and physical harm
+cuts to clean vs perturbed source_validation spectra (n=503), using dataset-stratified
+spectrum-level 5-fold out-of-fold (OOF) q95 thresholds as the primary metric (note: the
+5-fold split treats individual spectra as units and includes 6 CABO spectra from 3 plant
+groups crossing folds, so it is spectrum-level OOF rather than plant-independent CV;
+the full-sample `normal_q95_frozen` column is recomputed from clean `normal_score` as an
+in-sample check alongside archived `normal_q95_p11`, differing by 0.0058 on 5B seed 44
+due to archived float32 ECDF rounding without affecting OOF results).
 
 No upstream or run_01 files are modified.
 """

@@ -14,15 +14,19 @@ Official code repository for the study:
 ├── exp34a_*, exp34c_*, exp35a_*            # Residual scorecard & dose-response analyses
 ├── exp36a_*, exp36b_*, exp36c_*            # Construct validity, geometry control, real-residual audit
 ├── source_*.py, gaussian_copula_models.py  # Shared residual distribution & copula primitives
+├── test_*.py                               # Unit tests for core mathematical & copula primitives
 ├── experiment_supplement_decoder_comparison/
 │   ├── Sun_Tran/, Sun_Plate/, Sun_Both/    # Hybrid PROSPECT-5B + neural correction decoders
-│   ├── cloud_joint_training/               # Joint training pipeline & 5B alignment protocol
-│   ├── analysis_five_decoders/             # Core 5-decoder geometry, closed-loop, forward & trait analyses
-│   └── analysis_shared_geometry/           # Shared-6 subspace comparisons
+│   ├── cloud_joint_training/               # Joint training scripts & 5B alignment protocol
+│   ├── analysis_five_decoders/             # Core 5-decoder geometry, closed-loop, forward & trait scripts
+│   │   └── results/loop_manifest.json      # Locked SHA-256 manifest (expected path for run_01/common.py)
+│   └── analysis_shared_geometry/           # Shared-6 subspace comparison scripts
 ├── experiment_supplement_defence_20261210/
 │   ├── run_01/                             # Supplementary verification suite (P0-2..P0-4, P1-1..P1-3, metadata audit)
-│   └── source_val_p11_control/             # In-domain source-validation OOF control for P1-1
-├── manifests/                              # SHA-256 checkpoint locks & locked source split registry
+│   └── source_val_p11_control/             # In-domain spectrum-level OOF control & 52/58 pre-alarm cross-check
+├── experiment_v3_20260812/formal_24gb/exp31a_source_only_models_v1/
+│   └── source_split_registry.csv           # Locked source train/validation split registry
+├── manifests/                              # Consolidated copies of SHA-256 locks & registries
 └── create_peng5b_conda_env.sh              # Conda environment setup reference
 ```
 
@@ -37,21 +41,36 @@ Official code repository for the study:
 | `SunEnc-5B-Both` | `Sun_Both` | Hybrid decoder with both transmittance & plate corrections |
 | `StructEnc-PRO` | `V12d` / `Exp31A` | Structured encoder baseline with frozen PROSPECT-PRO |
 
-## Data & Pretrained Checkpoints
+## Clean-Checkout vs. Full Reproduction
 
-To keep the Git repository lightweight and respect third-party dataset licensing, raw spectral datasets and 122 MB `.pt` checkpoints are **not** tracked in Git:
+### 1. Commands Runnable Immediately on a Clean Checkout (No External Data Needed)
 
-1. **Datasets**: Place the cleaned source/external datasets in `pinn_data_submission/` and `prospectpro_datasets/` following the paths referenced in `retrain_peng_5b_aligned_encoder.py`. The exact source train/validation split is locked in `manifests/source_split_registry.csv`.
-2. **Pretrained Checkpoints**: The 25 formal five-decoder checkpoints (5 architectures × 5 seeds: `11, 22, 33, 44, 55`) are integrity-locked via SHA-256 in `manifests/loop_manifest.json` and `manifests/checkpoint_hashes.csv`.
-3. **Experimental Result Tables & Figures**: Curated summary tables, figures, and verification reports are packaged separately in the companion result archive.
-
-## Environment & Reproduction
+After installing the Python environment (`PyTorch`, `torchrtm`, `numpy`, `pandas`, `scipy`, `scikit-learn`, `matplotlib`, `pytest`), the following checks run directly on a clean checkout:
 
 ```bash
-# 1. Create environment (PyTorch, torchrtm, numpy, pandas, scipy, scikit-learn, matplotlib)
-bash create_peng5b_conda_env.sh
+# Verify standalone mathematical/copula/encoder unit tests
+pytest test_gaussian_copula_models.py test_source_empirical_copula.py test_copula_transfer_primitives.py test_pinn_paper_encoder_baseline.py
 
-# 2. Five-decoder geometry, closed-loop, forward decomposition & real-residual analyses
+# Verify run_01/common.py resolves manifests cleanly on this layout
+python -c "import sys; sys.path.insert(0, 'experiment_supplement_defence_20261210/run_01'); import common; print('Locked checkpoints:', len(common.LOCK))"
+```
+
+### 2. Separately Provisioned Inputs Required for Full Experiment Reproduction
+
+Because GitHub blocks files >100 MB and third-party ecological datasets carry separate redistribution licenses, the following binary/data inputs are **not** stored in Git and must be placed at the paths below before running the full evaluation scripts:
+
+| Artifact | Target Path Relative to Repo Root | Notes |
+|---|---|---|
+| Cleaned source & external spectra/traits + `CoefMat.csv` | `pinn_data_submission/` and `prospectpro_datasets/` | Split locked by `manifests/source_split_registry.csv` |
+| Raw field metadata (only for `00_protocol/metadata.py`, `geography.py`, `cluster_check.py`) | `../../datasets/数据集testing/` (or override `raw` path) | Original QGRAD / Japan-Belgium field tables |
+| 25 formal five-decoder checkpoints (`best.pt`, ~122 MB each) | `peng_5b_exp31a_aligned_v1_formal_8gb_2gpu/seed_*/best.pt`, `experiment_cross_encoder_20260908/peng_pro_exp31a_aligned_v2_formal_24gb/seed_*/best.pt`, `experiment_supplement_decoder_comparison/cloud_joint_training/runs/formal/{Sun_Tran,Sun_Plate,Sun_Both}/seed_*/best.pt` | SHA-256 locked in `manifests/loop_manifest.json` and `manifests/checkpoint_hashes.csv` |
+| `StructEnc-PRO` (`Exp31A`) 5-seed checkpoints | `experiment_v3_20260812/formal_24gb/exp31a_source_only_models_v1/` | Trained via `exp31a_clean_retrain.py` (CLI entry point) |
+| Upstream frozen reference caches & registries (`reference.npz`, `reference_shared6.npz`, `evaluation_registry.csv`, `calibration_registry.csv`, `forward_correction_by_leaf.csv.gz`) | Generated by running `exp36c_shared_geometry_real_residual_audit.py` and `analysis_five_decoders/{fixed_geometry,sun_5b_forward,sun_5b_real_residuals}.py` first | Required by `experiment_supplement_defence_20261210/run_01/` and `source_val_p11_control/` |
+
+### 3. Full Reproduction Sequence (Once Inputs Above Are In Place)
+
+```bash
+# Stage A: Core five-decoder geometry, closed-loop, forward decomposition & real-residual analyses
 python experiment_supplement_decoder_comparison/analysis_five_decoders/fixed_geometry.py
 python experiment_supplement_decoder_comparison/analysis_five_decoders/pro_boundary.py
 python experiment_supplement_decoder_comparison/analysis_five_decoders/closed_loop.py
@@ -59,11 +78,28 @@ python experiment_supplement_decoder_comparison/analysis_five_decoders/sun_5b_fo
 python experiment_supplement_decoder_comparison/analysis_five_decoders/sun_5b_real_residuals.py
 python experiment_supplement_decoder_comparison/analysis_five_decoders/trait_accuracy.py
 
-# 3. Supplementary verification suite (run_01 + in-domain P1-1 control)
+# Stage B: Supplementary defence verification suite (or run all via run_01/run_all.ps1)
 python experiment_supplement_defence_20261210/run_01/P0-2_same_leaf/run.py
+python experiment_supplement_defence_20261210/run_01/P0-2_same_leaf/pairwise.py
 python experiment_supplement_defence_20261210/run_01/P0-3_refit/run.py
 python experiment_supplement_defence_20261210/run_01/P0-4_boundary/run.py
 python experiment_supplement_defence_20261210/run_01/P1-2_source_AUC/run.py
+python experiment_supplement_defence_20261210/run_01/P1-2_source_AUC/validate_random.py
 python experiment_supplement_defence_20261210/run_01/P1-3_batch_risk/run.py
-python experiment_supplement_defence_20261210/source_val_p11_control/run_source_val_control.py
+python experiment_supplement_defence_20261210/run_01/00_protocol/metadata.py
+python experiment_supplement_defence_20261210/run_01/00_protocol/geography.py
+python experiment_supplement_defence_20261210/run_01/P1-1_missed_alarms/equal_energy.py
+python experiment_supplement_defence_20261210/run_01/P1-1_missed_alarms/run.py
+python experiment_supplement_defence_20261210/run_01/P1-1_missed_alarms/postlabel.py
+python experiment_supplement_defence_20261210/run_01/P1-1_missed_alarms/cluster_check.py
+
+# Stage C: In-domain spectrum-level OOF control & external 52/58 pre-alarm cross-check
+python experiment_supplement_defence_20261210/source_val_p11_control/run_source_val_control.py --models PROSPECT-5B PROSPECT-PRO
+python experiment_supplement_defence_20261210/source_val_p11_control/export_external_prealarm_crosscheck.py
 ```
+
+## Notes on Archived Checksums & Historical Validators
+
+- **`cloud_joint_training/SHA256SUMS`**: Archived from the original 30-file cloud training bundle (which also included raw CSV datasets and the `torchrtm` wheel excluded from Git); only the tracked training code/protocol files are present in this repository.
+- **`manifests/defence_run01_files_sha256.csv`**: Byte-level SHA-256 lock of the raw local `run_01` output archive (153 files). Note that Git line-ending normalization (LF vs. CRLF on Windows) may change raw text-file hashes inside a Git working tree relative to the original local archive.
+- **`run_01/00_protocol/verify.py`**: Historical pre-backfill integrity check written specifically for the 2026-12-10 draft Word document (which asserted exactly 6 pending placeholders); it should not be used to validate the finalized post-backfill Word document.
