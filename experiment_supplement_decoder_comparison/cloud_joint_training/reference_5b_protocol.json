@@ -1,0 +1,185 @@
+{
+  "schema": "peng2025_5b_bridge_exp31a_aligned_v1",
+  "protocol": "Exp31A-aligned Peng2025 frozen pure PROSPECT-5B decoder comparator",
+  "config": {
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55
+    ],
+    "stage1_iters": 3000,
+    "stage2_iters": 30000,
+    "stage2_warmup_iters": 5000,
+    "encoder_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "lambda_cycle": 0.1,
+    "lambda_cw_rank": 1.0,
+    "lambda_cw_mse": 0.3,
+    "lambda_labelled_reconstruction": 1.0,
+    "lambda_unlabelled_reconstruction": 1.0,
+    "lambda_cabo_reconstruction": 1.0,
+    "labelled_micro_batch": 2,
+    "labelled_accum_steps": 10,
+    "unlabelled_micro_batch": 2,
+    "unlabelled_accum_steps": 16,
+    "cabo_micro_batch": 2,
+    "cabo_accum_steps": 10,
+    "validation_batch_size": 2,
+    "validation_every": 500,
+    "checkpoint_every": 250,
+    "early_stop_checks": 10,
+    "minimum_joint_iters_before_stop": 5000,
+    "gradient_clip_norm": 1.0,
+    "use_amp": true,
+    "amp_dtype": "float16",
+    "primary_validation_traits": [
+      1,
+      2,
+      5
+    ],
+    "swir_start": 600,
+    "source_split_seed": 20260812,
+    "log_every": 50
+  },
+  "iteration_semantics": "optimizer updates; domain-balanced sampling has no canonical epoch",
+  "effective_batches": {
+    "labelled": 20,
+    "unlabelled": 32,
+    "cabo": 20
+  },
+  "encoder": "Peng2025PROAdaptedEncoder",
+  "encoder_trainable_parameters": 32048096,
+  "decoder": "fixed pure PROSPECT-5B bridge Decoder",
+  "decoder_state_bridge": {
+    "input": [
+      "N",
+      "Cab",
+      "Car",
+      "Anth",
+      "Brown",
+      "Cw",
+      "Prot",
+      "CBC"
+    ],
+    "five_b": [
+      "N",
+      "Cab",
+      "Car",
+      "Brown",
+      "Cw",
+      "Cm"
+    ],
+    "Cm": "Prot + CBC in physical g/cm2 units",
+    "Anth": "ignored by PROSPECT-5B; exact zero Jacobian column",
+    "coefficient_sha256": "36ae3488b9158e8f356ebedd8c27692a8a72992cc782ba86781e78bac2e97ce9"
+  },
+  "trait_order": [
+    "N",
+    "Cab",
+    "Car",
+    "Anth",
+    "Brown",
+    "Cw",
+    "Prot",
+    "CBC"
+  ],
+  "checkpoint_selection": "macro source-validation normalized MSE for Cab, Car, Cw",
+  "source_split": {
+    "registry_sha256": "b768be45de684da9b07fb16043876ee877eff9d33db946f3895a6be0a9edfc38",
+    "rows": 3766,
+    "exact_hash_match_required": true
+  },
+  "train_domains": {
+    "CABO": {
+      "n": 433,
+      "spectra_sha256": "0461385509762aa84b8c6b24435b0f23d9f4b7f2fca83fb832300c090a0076fc",
+      "traits_sha256": "4d0e976af97c98b8a835fce079377d4d51c41f32f70909b863d0e7c620301516"
+    },
+    "Lopex": {
+      "n": 256,
+      "spectra_sha256": "6e134f472598951eef7cb41422fcf404a0de85979393c8afd98efd263c5cae72",
+      "traits_sha256": "b2e4f935515f991f36b274f8654c6847d046c37e233fe1199f9931f8b353241e"
+    },
+    "Angers": {
+      "n": 221,
+      "spectra_sha256": "5249bbdd0e8a6be9feae2a818d937f17c079e1e678f18501c1803bb28bb54e78",
+      "traits_sha256": "7da7a1244fd98845ce60fcad5d353843ccd215c94e033de071f09381d546be7b"
+    },
+    "IFGG": {
+      "n": 587,
+      "spectra_sha256": "21be9c2c2aaf4de4c88ee9d78cc78ef612dc4887c61836030ee790319ee415a2",
+      "traits_sha256": "fe88177a288e7175f5b67df9e07d7fcc15faa1a0a480339383ead38d5140d9f4"
+    },
+    "UW": {
+      "n": 905,
+      "spectra_sha256": "e76ea5560e9bc3ff06380d482db259a80d83f00684d2ee5eaef14a6d3961cdbb",
+      "traits_sha256": "ef7934831b701dfccbcf193ba06bea260ad77003147c29f42271628fa5ae4e6b"
+    }
+  },
+  "validation_domains": {
+    "CABO": {
+      "n": 867,
+      "spectra_sha256": "4d1325d85131a91ed381eedee8dd14c5c7b44c9aebc90fb85cc668cef286fc3b",
+      "traits_sha256": "5c8c1f0e0a04ebb55b444e83499bf6567c522de94ab321d47b0e21ae160b76a6"
+    },
+    "Lopex": {
+      "n": 64,
+      "spectra_sha256": "69fa2066b8a7a92a06bbb005eed6b5dbca2b30c2d8ba1cb51976a1a767ae950e",
+      "traits_sha256": "3bd3c645d2774d3bdffac86307ebc8d578ce85110a465fb7924bf700a1002b6d"
+    },
+    "Angers": {
+      "n": 55,
+      "spectra_sha256": "34abae7183d05497878f05b9906601dd511a3d19cccffbeb8b70ed91bdee24e3",
+      "traits_sha256": "e787a60707acf306105f80de3ea07ecfab83b88113f3084513d1ce0221dcb23a"
+    },
+    "IFGG": {
+      "n": 152,
+      "spectra_sha256": "55054194cde357511a3d6fc913cf3c91fbf9da639bd47ba2da98fcf235c87054",
+      "traits_sha256": "863ddc8137defc9955c9d96b750721ced34156528f5f80c103fd82f62390931a"
+    },
+    "UW": {
+      "n": 226,
+      "spectra_sha256": "4d85ade6b3ce497a5a98063bd354736c79c2fdf018013afe76c6dfd18ac87c8c",
+      "traits_sha256": "816620b562abf67fa842c6d7bd9f7f36e6b0a7053fde43437e3514a0406e6af1"
+    }
+  },
+  "unlabelled_source_domains": {
+    "Lopex": {
+      "n": 256,
+      "spectra_sha256": "6e134f472598951eef7cb41422fcf404a0de85979393c8afd98efd263c5cae72"
+    },
+    "Angers": {
+      "n": 221,
+      "spectra_sha256": "5249bbdd0e8a6be9feae2a818d937f17c079e1e678f18501c1803bb28bb54e78"
+    },
+    "IFGG": {
+      "n": 587,
+      "spectra_sha256": "21be9c2c2aaf4de4c88ee9d78cc78ef612dc4887c61836030ee790319ee415a2"
+    },
+    "UW": {
+      "n": 905,
+      "spectra_sha256": "e76ea5560e9bc3ff06380d482db259a80d83f00684d2ee5eaef14a6d3961cdbb"
+    }
+  },
+  "common_objectives": [
+    "deterministic observed-trait loss",
+    "Cw pairwise rank plus MSE",
+    "cycle consistency",
+    "labelled and unlabelled PROSPECT-5B reconstruction",
+    "CABO SWIR reconstruction"
+  ],
+  "unavailable_v12d_mechanisms": [
+    "learned log-variance/NLL",
+    "TraitSMC",
+    "band prior",
+    "residual input",
+    "motif/head optimizer groups"
+  ],
+  "target_spectra_read": false,
+  "target_labels_read": false,
+  "old_checkpoint_loaded": false,
+  "code_sha256": "4fe18778bf773171b4aa23afa8d453ec7cc731ec7b2445a1d884b69cf73d7b1d",
+  "encoder_reference_source_sha256": "95e144533d0712cbb7b73e705f2577ad7f5fcc68dc2c4db63d67ed028e95d560"
+}

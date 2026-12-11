@@ -1,0 +1,25 @@
+{
+  "harm_cut_physical": {
+    "Cab": 2.800048589706421,
+    "Car": 0.36491867154836655,
+    "Cw": 0.0005719029307365419
+  },
+  "calibration_rows": 640,
+  "harm_rule": "0.10 times source-training IQR per trait; sensitivity x0.5 and x2",
+  "perturbations": [
+    "scale_plus_2pct",
+    "offset_plus_0p005",
+    "shift_plus_1nm",
+    "Gaussian_sd_0p005"
+  ],
+  "alarm_quantile": 0.95,
+  "alarm_rule": "exceeds model/seed frozen clean source-validation threshold; test spectra and labels excluded",
+  "cohort": "32 evenly spaced indices of the 128 per external domain; 5B also evaluates all 896",
+  "examples": "nearest to quadrant median of delta absolute error, ties by dataset and sample ID",
+  "units": {
+    "Cab": "ug/cm2",
+    "Car": "ug/cm2",
+    "Cw": "g/cm2"
+  },
+  "seed_aggregation": "median of paired damage and separately of score / own threshold; unique samples counted"
+}

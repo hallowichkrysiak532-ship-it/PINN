@@ -1,0 +1,41 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Environments & IDE
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Model checkpoints & large binary artifacts (>100 MB blocked by GitHub)
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
+*.npy
+*.whl
+runs/
+seed_cache/
+
+# Large tabular outputs & logs
+*.csv.gz
+*.parquet
+*.log
+
+# Raw & cleaned third-party spectral datasets (download separately per README)
+datasets/
+pinn/
+pinn_data_submission/
+prospectpro_datasets/
+
+# Local manuscript drafts & figures
+writing/
+presentations/
+*.docx
+*.pptx

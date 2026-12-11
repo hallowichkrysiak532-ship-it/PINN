@@ -1,0 +1,216 @@
+{
+  "device": "cpu",
+  "inference_dtype": "float32",
+  "inputs_per_system": 1536,
+  "n_leaf_rows": 38400,
+  "checkpoints": [
+    {
+      "model": "PROSPECT-PRO",
+      "seed": 11,
+      "file_sha256": "587be93cb1bffd0de610dfd072e258329b85aae0fb438942e1a826c5445370e7",
+      "schema": "peng2025_pro_adapted_exp31a_aligned_v2",
+      "best_step": 13500
+    },
+    {
+      "model": "PROSPECT-5B",
+      "seed": 11,
+      "file_sha256": "d25d02d14b0a1e9bb523837ca71bd88287d5193b5e430ee741f815166bd5c130",
+      "schema": "peng2025_5b_bridge_exp31a_aligned_v1",
+      "best_step": 14500
+    },
+    {
+      "model": "Sun_Tran",
+      "seed": 11,
+      "best_step": 19500,
+      "physics_weight": 0.633860170841217,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Tran/seed_11/best.pt",
+      "file_sha256": "ec09056e8fccc76667eff939519c2238b7ee44cbc8758f24f2453f6669f2f8c1"
+    },
+    {
+      "model": "Sun_Plate",
+      "seed": 11,
+      "best_step": 19500,
+      "physics_weight": 0.6133359670639038,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Plate/seed_11/best.pt",
+      "file_sha256": "66b2362d758d5224a14c1e8a8b25776952712dcfcbea7d1946a551ea3ccae2f0"
+    },
+    {
+      "model": "Sun_Both",
+      "seed": 11,
+      "best_step": 19500,
+      "physics_weight": 0.6123728156089783,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Both/seed_11/best.pt",
+      "file_sha256": "581a314308a139c5022d2b025217124aca75414b99f9502ec5e8a5b515f1e747"
+    },
+    {
+      "model": "PROSPECT-PRO",
+      "seed": 22,
+      "file_sha256": "dc478c87b9f9074459d711ccb628f8e56387fd29733dc6730c9b4f01a0d44af6",
+      "schema": "peng2025_pro_adapted_exp31a_aligned_v2",
+      "best_step": 24000
+    },
+    {
+      "model": "PROSPECT-5B",
+      "seed": 22,
+      "file_sha256": "29e1c83fdc2fba84d8732ee45fdac95455a71e85f5a3fcc5d59c9e460955105d",
+      "schema": "peng2025_5b_bridge_exp31a_aligned_v1",
+      "best_step": 23000
+    },
+    {
+      "model": "Sun_Tran",
+      "seed": 22,
+      "best_step": 18000,
+      "physics_weight": 0.6098134517669678,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Tran/seed_22/best.pt",
+      "file_sha256": "6a5409d7550dfaca013131be02db62455ce2c7b96bf5f56d37c6f4164315f82d"
+    },
+    {
+      "model": "Sun_Plate",
+      "seed": 22,
+      "best_step": 20000,
+      "physics_weight": 0.6178357601165771,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Plate/seed_22/best.pt",
+      "file_sha256": "ea5e428e4b3218e2b7137c375e65f9e22f39663958247fef2de479478e5ff7c5"
+    },
+    {
+      "model": "Sun_Both",
+      "seed": 22,
+      "best_step": 20000,
+      "physics_weight": 0.6062894463539124,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Both/seed_22/best.pt",
+      "file_sha256": "6ce9d3156eb6d4c690db5fa5df8ffaa77a0a7143abbe2f63d5299cdf81fb14d3"
+    },
+    {
+      "model": "PROSPECT-PRO",
+      "seed": 33,
+      "file_sha256": "d8354fa3402d5a7a1ba4ceeec4fe4dbff29f49e9164eae326e421ae460200c0c",
+      "schema": "peng2025_pro_adapted_exp31a_aligned_v2",
+      "best_step": 29000
+    },
+    {
+      "model": "PROSPECT-5B",
+      "seed": 33,
+      "file_sha256": "7333b2e3b25d0a542ada882851c9726b0928d2e3c2d179a24d3a0b5e846ca9c1",
+      "schema": "peng2025_5b_bridge_exp31a_aligned_v1",
+      "best_step": 30500
+    },
+    {
+      "model": "Sun_Tran",
+      "seed": 33,
+      "best_step": 19500,
+      "physics_weight": 0.6448534727096558,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Tran/seed_33/best.pt",
+      "file_sha256": "4c5d8ed7301a29f1dd633cc669f53f65a0a6094bf4ac9276f8e487198fe96e4b"
+    },
+    {
+      "model": "Sun_Plate",
+      "seed": 33,
+      "best_step": 19500,
+      "physics_weight": 0.6242706179618835,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Plate/seed_33/best.pt",
+      "file_sha256": "e035f9debfce8922cf8b23967942b8fd465cc97bfc51beafdb819915e1081532"
+    },
+    {
+      "model": "Sun_Both",
+      "seed": 33,
+      "best_step": 19500,
+      "physics_weight": 0.6161823272705078,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Both/seed_33/best.pt",
+      "file_sha256": "d3a89a7e0749abd924991c8a8c3c1657ebbcaca9f8df9fa396dd93c6fe4d4e34"
+    },
+    {
+      "model": "PROSPECT-PRO",
+      "seed": 44,
+      "file_sha256": "5de6db79a2c647b714c71f1c079e92077ac1c041bc87c8c8d59dcccf3b48c28a",
+      "schema": "peng2025_pro_adapted_exp31a_aligned_v3",
+      "best_step": 28000
+    },
+    {
+      "model": "PROSPECT-5B",
+      "seed": 44,
+      "file_sha256": "d953b0d9d498feab2f0851252dfa89015ec365a6c59785afc4a3e67978fd74c1",
+      "schema": "peng2025_5b_bridge_exp31a_aligned_v1",
+      "best_step": 20000
+    },
+    {
+      "model": "Sun_Tran",
+      "seed": 44,
+      "best_step": 19000,
+      "physics_weight": 0.6326918601989746,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Tran/seed_44/best.pt",
+      "file_sha256": "b89f9cff1e2200cfec368d84b7179fd51b4d25f1628853fd10e6eef9f3b3da44"
+    },
+    {
+      "model": "Sun_Plate",
+      "seed": 44,
+      "best_step": 19000,
+      "physics_weight": 0.6072455644607544,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Plate/seed_44/best.pt",
+      "file_sha256": "c5d0958e590253ffc2c4fd10ad3e594a12d9fdda3027d9200c58990316d9b347"
+    },
+    {
+      "model": "Sun_Both",
+      "seed": 44,
+      "best_step": 18000,
+      "physics_weight": 0.6119566559791565,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Both/seed_44/best.pt",
+      "file_sha256": "3a931063dcef51bccb88813938e1cf34190c79f88d4497c955e26cbcb332473c"
+    },
+    {
+      "model": "PROSPECT-PRO",
+      "seed": 55,
+      "file_sha256": "c2494e8f3191b2e210ebbb8604d1b8808988eb5b936730ddc5ba83fe9a7a2af4",
+      "schema": "peng2025_pro_adapted_exp31a_aligned_v3",
+      "best_step": 30500
+    },
+    {
+      "model": "PROSPECT-5B",
+      "seed": 55,
+      "file_sha256": "f3d40c1ad1844ca82210fe8138a779f56a7507ed30075186c738adee4a19e4af",
+      "schema": "peng2025_5b_bridge_exp31a_aligned_v1",
+      "best_step": 23000
+    },
+    {
+      "model": "Sun_Tran",
+      "seed": 55,
+      "best_step": 19000,
+      "physics_weight": 0.622543454170227,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Tran/seed_55/best.pt",
+      "file_sha256": "0d2448b5f14cbbf4c5e2da7cec3c02fd2f8aa7edbb6c1a76660f85422b406da6"
+    },
+    {
+      "model": "Sun_Plate",
+      "seed": 55,
+      "best_step": 18000,
+      "physics_weight": 0.6342160701751709,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Plate/seed_55/best.pt",
+      "file_sha256": "78f14442680a817ac03bb60967964d936f5c47ced2faa3c2469cabff6f986526"
+    },
+    {
+      "model": "Sun_Both",
+      "seed": 55,
+      "best_step": 18000,
+      "physics_weight": 0.6164157390594482,
+      "code_sha256": "f421021bb0604be32a5256938287c2e645e071e9c2cef7d5b98a5e9c4f5b5bd1",
+      "path": "cloud_joint_training/runs/formal/Sun_Both/seed_55/best.pt",
+      "file_sha256": "203567db36399fca2760dd6da6230c0aa7ae8770d9401cc0b1cde318427ed7ee"
+    }
+  ],
+  "largest_historical_gain_delta": 0.0410383167436949,
+  "largest_historical_normal_delta_pp": 0.1916819679180226,
+  "source": "matched Exp36B spectra and archived operators"
+}

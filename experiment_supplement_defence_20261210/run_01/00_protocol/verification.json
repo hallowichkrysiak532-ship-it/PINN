@@ -1,0 +1,112 @@
+{
+  "status": "passed",
+  "question_numbers": [
+    5,
+    6,
+    8,
+    12,
+    13,
+    14
+  ],
+  "checkpoint_hashes_verified": 25,
+  "archived_PRO_normal_auc_difference": -2.2726265314076954e-13,
+  "risk_coverage_figures": 10,
+  "original_docx_sha256": "01c60ffdb6e89102d1b431ba91b260f30f9ab2cd021f3a419d5ba6d8dbf8c138",
+  "physical_geometry_random_check": {
+    "model": "PROSPECT-5B",
+    "seed": 11,
+    "draw": 0,
+    "n_validation_plus_external": 1399,
+    "max_abs_score_difference": 5.684341886080802e-14,
+    "explicit_AUC": 0.9210606894348197
+  },
+  "analysis_complete": {
+    "P0-2_same_leaf": {
+      "complete_rows": 832,
+      "anchors": 48,
+      "n_train_median_physical": 1.713016152381897,
+      "anth_alt_ug_cm2": 1,
+      "site_groups": 51,
+      "plant_groups": 778,
+      "missing_plant_ids": 0,
+      "identity_max_abs": 8.348356728138384e-18,
+      "archived_5b_plate_check": "passed"
+    },
+    "P0-3_refit": {
+      "fits": 480,
+      "success": 480,
+      "max_nfev": 19,
+      "anchors": 96,
+      "cosine_rows": 1440,
+      "max_abs_archived_net_N_difference": 9.952975943416931e-17
+    },
+    "P0-4_boundary": {
+      "open_rows": 18432,
+      "closed_rows": 9600,
+      "max_gain_check": 2.3813487071144834e-07,
+      "G2": "Anth only, full8",
+      "G3": "Anth fixed, all other directions free",
+      "G4": "local active boundaries; finite-box check separately",
+      "eps_for_touch_normalized": 1e-06
+    },
+    "P1-1_missed_alarms": {
+      "models": 5,
+      "seeds": 5,
+      "locked_files": 25,
+      "unlabelled_score_rows": 35840,
+      "labelled_seed_trait_rows": 42340,
+      "leaf_trait_probe_rows": 8468,
+      "unique_per_model": {
+        "PROSPECT-5B": 896,
+        "PROSPECT-PRO": 224,
+        "Sun_Both": 224,
+        "Sun_Plate": 224,
+        "Sun_Tran": 224
+      },
+      "counts_sum_to_n": true,
+      "zero_harm_rate": "undefined when n_harmed=0"
+    },
+    "P1-2_source_AUC": {
+      "source_training": 640,
+      "source_validation": 503,
+      "external": 896,
+      "random_draws": 20,
+      "physical_systems": 5,
+      "seeds": 5,
+      "archived_normal_AUC_max_delta": 1.1102230246251565e-16,
+      "random_estimand": "mean AUC across 20 draws, not AUC of averaged scores",
+      "PCA20_fraction_explained": 0.9984452966077121
+    },
+    "P1-3_batch_risk": {
+      "score_sha256": "d1c7335d05f8bd6ba5981b0e97d358a720013dd351ec420e6b1b113b9c38bcb3",
+      "thresholds": 25,
+      "batch_rows": 525,
+      "domains_with_labels": {
+        "Cab": 1,
+        "Car": 1,
+        "Cw": 7
+      },
+      "aurc_rule": "mean of prefix MAE at k=1..n; score ties averaged; negative delta favors candidate",
+      "combined_rule": "equal average of RMSE and normal percentile ranks against clean source validation",
+      "reference": "same-trait source validation MAE averaged equally over available domains; pooled sensitivity also recorded"
+    }
+  },
+  "study_metadata": {
+    "cabo_complete": 832,
+    "cabo_plant_groups": 778,
+    "cabo_site_groups": 51,
+    "cabo_plant_seen_in_train": 56,
+    "cabo_anchor_plant_seen_in_train": 0,
+    "cabo_sites_seen_in_train": 827,
+    "japan_code_country_counts": {
+      "Belgium": 114,
+      "Japan": 14
+    },
+    "japan_code_plot_groups": 54,
+    "UW_matched_plant_fields": 128,
+    "n_repeated_fingerprint_rows": 0,
+    "n_unique_repeated_fingerprints": 0,
+    "n_cross_role_repeated_fingerprints": 0,
+    "n_cross_dataset_repeated_fingerprints": 0
+  }
+}
